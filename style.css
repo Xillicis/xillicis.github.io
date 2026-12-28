@@ -1,0 +1,47 @@
+/* The artwork and every page live in this folder. No font downloads needed. */
+* { box-sizing:border-box }
+body {
+  margin:0; color:#fff4da; background:#101026;
+  background-image:radial-gradient(#363055 1px,transparent 1px);
+  background-size:22px 22px;
+  font:16px/1.5 "Courier New",monospace;
+}
+main {
+  width:min(810px,95%); margin:4vh auto; text-align:center;
+  background:#15162f; border:3px solid #534c81;
+  box-shadow:0 0 0 4px #0c0b20, 0 10px #09091a;
+}
+header {
+  background:url(art/dusk.svg) center/cover;
+  aspect-ratio:40/9; min-height:124px;
+  display:grid; place-items:center;
+}
+header a {width:min(76%,570px);filter:drop-shadow(0 4px #47294d) drop-shadow(2px 0 #47294d)}
+header img {width:100%;display:block}
+.label,footer {display:flex;align-items:center;justify-content:center;gap:16px;
+  text-transform:uppercase; font-size:14px; letter-spacing:3px;color:#ffcc87;margin:20px 0}
+.label:before,.label:after {content:"";height:2px;width:10%;background:#534c81}
+nav {display:grid;gap:12px;margin:0 6%}
+a {color:#9de4ff}
+.item {
+  display:flex;align-items:center;gap:20px;padding:8px 22px;
+  text-decoration:none;text-align:left;color:#fff4e4;
+  font-size:clamp(16px,2.5vw,21px);font-weight:bold;line-height:1.2;
+  background:#252545;border:2px solid #45456b;border-left:5px solid var(--accent);
+  box-shadow:0 4px #0c0d20,inset 0 2px #333254;
+}
+.item img,article img {width:60px;filter:drop-shadow(2px 3px #101026)}
+.item b {margin-left:auto;color:var(--accent);font-size:16px}
+.item:hover,.item:focus-visible {background:#34315c;border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+a:focus-visible {outline:2px dashed white;outline-offset:3px}
+article {padding:32px 6%}
+article h1 {color:var(--accent);font-size:clamp(22px,4vw,30px)}
+footer {color:#a39ec9;font-size:12px;margin:25px 0}
+@media(max-width:600px){
+  main{margin:14px auto}
+  nav{margin:0 3%}
+  .item{padding:10px 9px;gap:12px;min-height:76px}
+  .item img{width:45px}
+  header a{width:90%}
+  header{background-position:65% center}
+}
