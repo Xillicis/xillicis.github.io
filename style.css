@@ -45,3 +45,45 @@ footer {color:#a39ec9;font-size:12px;margin:25px 0}
   header a{width:90%}
   header{background-position:65% center}
 }
+/* Shade over Kanto: compact achievement cards */
+#results #list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+#list li {
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  min-height: 104px;
+}
+#list .copy {
+  min-width: 0;
+  max-height: none;
+  overflow: visible;
+}
+#list .copy strong { font-size: 15px; line-height: 1.2; }
+#list .copy p { font-size: 13px; line-height: 1.25; }
+#list .state { font-size: 10px; letter-spacing: 1px; }
+#list .heading { gap: 2px 6px; }
+#list .hard { font-size: 10px; padding: 0 4px; }
+@media (min-width: 621px) {
+  #list li { padding-block: 13px; min-height: 0; }
+  #list li::before { content: ""; flex: none; width: 0; padding-top: calc(31.25% - 26px); }
+  #list li .tile {
+    top: 50%;
+    transform: translateY(-50%);
+    height: auto;
+    align-self: center;
+  }
+  #list .copy { padding-right: 5%; }
+}
+@media (max-width: 620px) {
+  #list li { min-height: 84px; padding: 8px; }
+  #list li .tile { width: min(22%, 66px); }
+}
+/* End compact achievement cards */
