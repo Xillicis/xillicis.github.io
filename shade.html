@@ -62,6 +62,10 @@ dialog{width:min(510px,94vw);padding:12px;background:#201934;border:2px solid #c
 dialog::backdrop{background:#09071ade}
 dialog button{font:inherit;color:#fff3dc;background:#373052;cursor:pointer;border:1px solid #bca1ec;margin-top:10px;padding:5px 14px}
 @media(max-width:760px){.game-intro{grid-template-columns:1fr;justify-items:center;gap:20px}.title-screen{max-width:336px}.story{max-width:52ch}}
+.links a.hackdex{--ink:#ff9797;--base:#481b2b;--edge:#f45d68}
+.links a.plaza{--ink:#ffc083;--base:#452416;--edge:#ff913b}
+.links a[class]{color:var(--ink);background:var(--base);border-color:var(--edge)}
+.links a[class]:is(:hover,:focus-visible){background:var(--ink);color:#171326}
 </style>
 </head>
 <body>
@@ -81,8 +85,8 @@ dialog button{font:inherit;color:#fff3dc;background:#373052;cursor:pointer;borde
     </div>
   </div>
   <div class="links">
-    <a href="https://www.hackdex.app/hack/shade-over-kanto">Hackdex ↗</a>
-    <a href="https://romhackplaza.org/romhacks/shade-over-kanto-purple-version-game-boy">ROMhack Plaza ↗</a>
+    <a class="hackdex" href="https://www.hackdex.app/hack/shade-over-kanto">Hackdex ↗</a>
+    <a class="plaza" href="https://romhackplaza.org/romhacks/shade-over-kanto-purple-version-game-boy">ROMhack Plaza ↗</a>
   </div>
   <small>Use a clean Pokémon Blue ROM with the patch.</small>
 <dialog id="full-screen" aria-label="Title screen at original size">
@@ -93,7 +97,7 @@ dialog button{font:inherit;color:#fff3dc;background:#373052;cursor:pointer;borde
   <h2 id="tracker">★ Achievement tracker ★</h2>
   <p class="muted" id="hint">Select a player to see their progress.</p>
   <div id="players" role="group" aria-label="Players"></div>
-  <div id="results">
+  <div id="results" hidden>
     <p id="summary" aria-live="polite"></p>
     <ul id="list"></ul>
   </div>
@@ -119,24 +123,36 @@ function make(tag, text="", cls="") {
   return el;
 }
 const get = id => document.getElementById(id);
-if(players.length===1) get("hint").textContent = "Player log";
 const links = players.map(player => {
   const a = make("a",player.name);
   a.href = "#" + player.id;
+  a.setAttribute("aria-controls","results");
+  a.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (location.hash === "#" + player.id) {
+      event.preventDefault();
+      history.replaceState(null,"",location.href.split("#")[0]);
+      render();
+    }
+  };
   get("players").append(a);
   return a;
 });
 function render() {
-  const player = players.find(p => p.id === location.hash.slice(1)) || players[0];
-  if (!player) {
-    get("hint").textContent = "No players yet.";
-    get("results").hidden = true;
-    return;
-  }
+  const player = players.find(p => p.id === location.hash.slice(1));
+  get("results").hidden = !player;
+  get("hint").textContent = !players.length ? "No players yet." :
+    player ? "Select the same name again to close the list." : "Select a player to see their achievements.";
   links.forEach((a,i) => {
+    a.setAttribute("aria-expanded",String(players[i] === player));
     if (players[i] === player) a.setAttribute("aria-current","true");
     else a.removeAttribute("aria-current");
   });
+  if (!player) {
+    get("summary").textContent = "";
+    get("list").replaceChildren();
+    return;
+  }
   const done = [...new Set(player.unlocked)].filter(id => Object.hasOwn(awards,id));
   const todo = [...new Set(player.locked)].filter(id => Object.hasOwn(awards,id) && !done.includes(id));
   const total = done.length + todo.length;
