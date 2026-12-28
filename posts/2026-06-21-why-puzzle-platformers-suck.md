@@ -1,0 +1,19 @@
+# Why Puzzle-Platformers Suck
+
+<!-- Original: https://xillicis.blogspot.com/2026/06/why-puzzle-platformers-suck.html | 2026-06-21T22:58:00-06:00 -->
+
+Before we get into the premise, let's talk about puzzle games. I am pretty fond of puzzle games. I didn't care for them too much when I was younger, but these days I really enjoy them. Let's classify them some, they could be "Tetris" style games like Tetris, Dr. Mario, or [Meteos](https://en.wikipedia.org/wiki/Meteos). You have word games like Wordle or [Lexica](https://store.steampowered.com/app/306680/Lexica/), or even Sudoku or [Voltorb Flip](https://www.playvoltorbflip.com/) from Pokemon Crystal. You also have the physics based puzzle games like [Obulis](https://store.steampowered.com/app/11330/Obulis/) or [Bridge Constructor](https://store.steampowered.com/app/250460/Bridge_Constructor/). I could go on and on. The thing I want to point out, is that these games are typically always self-contained, often it's just one screen and you can simply click around on the screen to try to complete the puzzle. Puzzle games aren't for everyone, but if you are a caveman, then let me explain the fun. Typically the enjoyment comes from the process of problem solving and the casual nature (it's easy to jump in and play). That's it, they are simple fun games that make you think.
+
+When we look at platformers, we typically think about Mario and Sonic, or basically any game on the (S)NES and Genesis. You could also lump in the 3D platformers as well like Mario 64 and Banjo-Kazooie. But whatever, the point is, platformers are characterized by relatively fast gameplay (moving left to right), navigating enemies or obstacles, and making tight jumps, and sometimes this is done with a time constraint. So, it's a much more action oriented genre.
+
+Now, let's combine puzzle game with a platformer. We do this by taking the good parts of puzzle games and the good parts of platformers and throw them away. Now, the fast platforming has been slowed down, because you have to solve a puzzle, dummy. But instead of just being able to click on the screen, you have to actually use your character to navigate the play area to attempt the puzzle. You now end up with a contradiction of fun. Let me explain.
+
+**Case 1.** The puzzle is simple. Well, the puzzle is simple, so you see exactly how all the crates/boxes/etc should be moved to open up a passage to the next area. You don't need to use your brain, and it now becomes a choir. There isn't any fun platforming, because the objective is to solve a puzzle. Not fun.
+
+**Case 2.** The puzzle is hard. In this case, you have to test ideas. You don't immediately see the answer. So you move your character around the area pushing stuff or pressing buttons. This becomes much more tedious. You don't have the immediate feedback from traditional puzzle games. You are **forced** to run your character around trying things and struggling. Not fun!
+
+**Case 3.** The puzzle is just right. Well, maybe there could be an optimal difficulty of the puzzle, but that's not the point. The point is, moving your character around to solve the puzzles is a chore. It's much better when the puzzle frees you up from controlling the character. Think about the puzzles in the Resident Evil games, where you have to manipulate some object to align the gemstones or something. You don't have to control the arms of your character to solve the puzzle, you just click on the damn thing.
+
+Obviously, I can't say all puzzle platformers suck, but this is one of the main things I hate from this genre. I always see this mechanic come up in a bunch of indie games. The first game that comes to mind is [Limbo](https://store.steampowered.com/app/48000/LIMBO/). I was not a fan of this one, maybe I'll rant about it at some point.
+
+That's all I want to say.

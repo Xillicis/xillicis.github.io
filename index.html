@@ -6,6 +6,36 @@
   <title>Xillicis’ Corner</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="art/shade.svg">
+
+  <style>
+    /* Homepage only */
+    .connections {margin-top:34px}
+    .channels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 6%}
+    .channel {
+      display:flex;align-items:center;gap:13px;text-align:left;text-decoration:none;
+      color:#fff4e4;background:#20203f;border:2px solid #414164;
+      box-shadow:0 4px #0c0d20;padding:12px 15px;line-height:1.35;
+    }
+    .youtube {--accent:#ff9096}
+    .twitch {--accent:#c7a3ff}
+    .channel svg {flex:none;width:32px;height:32px;filter:drop-shadow(2px 2px #100f22)}
+    .channel strong {overflow-wrap:anywhere}
+    .channel small {display:block;font-size:12px;color:var(--accent);letter-spacing:1px}
+    .channel .arrow {margin-left:auto;color:var(--accent);font-size:19px}
+    .channel:hover,.channel:focus-visible {border-color:var(--accent);background:#302d54;color:var(--accent)}
+    .site-end {
+      margin:30px 6% 0;border-top:1px solid #45456b;padding:16px 0;
+      justify-content:space-between;flex-wrap:wrap;gap:10px;
+    }
+    .credit {font-size:12px;letter-spacing:normal;text-transform:none;
+      color:#bdb7da;text-align:right;margin-left:auto;text-wrap:balance}
+    @media(max-width:600px){
+      .channels {grid-template-columns:1fr;margin:0 3%}
+      .connections .label {font-size:13px;letter-spacing:1px;gap:8px}
+      .site-end {margin-inline:4%}
+      .credit {max-width:34ch}
+    }
+  </style>
 </head>
 <body>
 <main>
@@ -38,7 +68,35 @@
       <b aria-hidden="true">▶</b>
     </a>
   </nav>
-  <footer>✦ &nbsp; XILLICIS &nbsp; ✦</footer>
+  <section class="connections" aria-labelledby="friends">
+    <h2 class="label" id="friends">Friends &amp; Connections</h2>
+    <div class="channels">
+      <a class="channel youtube" href="https://www.youtube.com/@NixxiomYT">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff5261" d="M2 3h12v1h1v1h1v6h-1v1h-1v1H2v-1H1v-1H0V5h1V4h1z"/><path fill="#fff" d="M6 5v6l5-3z"/></svg>
+        <span><strong>Nixxiom</strong><small>YouTube</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="channel youtube" href="https://www.youtube.com/@spidersmcfaintattack">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff5261" d="M2 3h12v1h1v1h1v6h-1v1h-1v1H2v-1H1v-1H0V5h1V4h1z"/><path fill="#fff" d="M6 5v6l5-3z"/></svg>
+        <span><strong>FaintAttack</strong><small>YouTube</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="channel twitch" href="https://www.twitch.tv/leostarr3000">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#b992ff" d="M2 1h13v10l-4 3H7l-3 2v-2H1V3z"/><path fill="#37245b" d="M3 3h10v7l-3 2H3z"/><path fill="#fff" d="M6 5h2v4H6zm4 0h2v4h-2z"/></svg>
+        <span><strong>Leostarr3000</strong><small>Twitch</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="channel twitch" href="https://www.twitch.tv/gameskornerlive">
+        <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#b992ff" d="M2 1h13v10l-4 3H7l-3 2v-2H1V3z"/><path fill="#37245b" d="M3 3h10v7l-3 2H3z"/><path fill="#fff" d="M6 5h2v4H6zm4 0h2v4h-2z"/></svg>
+        <span><strong>GamesKornerLive</strong><small>Twitch</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+  <footer class="site-end">
+    <span>✦ XILLICIS ✦</span>
+    <small class="credit">This webpage was created with the help of AI (ChatGPT Astra 6.3)</small>
+  </footer>
 </main>
 </body>
 </html>
