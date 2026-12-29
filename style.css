@@ -13,7 +13,7 @@ main {
 }
 header {
   background:url(art/dusk.svg) center/cover;
-  aspect-ratio:40/9; min-height:124px;
+  width:100%; min-width:0; aspect-ratio:40/9; min-height:0;
   display:grid; place-items:center;
 }
 header a {width:min(76%,570px);filter:drop-shadow(0 4px #47294d) drop-shadow(2px 0 #47294d)}

@@ -9,7 +9,21 @@
 
   <style>
     /* Homepage only */
-    .connections {margin-top:34px}
+    .connections {margin-top:30px}
+    .connections summary {
+      list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      gap:12px;width:fit-content;max-width:94%;margin:0 auto;
+      padding:11px 20px;font-weight:bold;line-height:1.4;
+      color:#ffdc99;background:#252545;border:2px solid #615891;
+      box-shadow:0 4px #0c0d20,inset 0 2px #333254;
+    }
+    .connections summary::-webkit-details-marker {display:none}
+    .connections summary::before {content:"";width:0;height:0;
+      border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+    .connections[open] summary::before {transform:rotate(90deg)}
+    .connections[open] summary {margin-bottom:20px}
+    .connections summary:hover,.connections summary:focus-visible {background:#34315c;border-color:#ffdc99}
+    .connections summary:focus-visible {outline:2px dashed white;outline-offset:4px}
     .channels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 6%}
     .channel {
       display:flex;align-items:center;gap:13px;text-align:left;text-decoration:none;
@@ -31,7 +45,7 @@
       color:#bdb7da;text-align:right;margin-left:auto;text-wrap:balance}
     @media(max-width:600px){
       .channels {grid-template-columns:1fr;margin:0 3%}
-      .connections .label {font-size:13px;letter-spacing:1px;gap:8px}
+      .connections summary {font-size:14px;padding:11px 12px;gap:8px}
       .site-end {margin-inline:4%}
       .credit {max-width:34ch}
     }
@@ -68,8 +82,8 @@
       <b aria-hidden="true">▶</b>
     </a>
   </nav>
-  <section class="connections" aria-labelledby="friends">
-    <h2 class="label" id="friends">Friends &amp; Connections</h2>
+  <details class="connections">
+    <summary>Friends &amp; Connections</summary>
     <div class="channels">
       <a class="channel youtube" href="https://www.youtube.com/@NixxiomYT">
         <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ff5261" d="M2 3h12v1h1v1h1v6h-1v1h-1v1H2v-1H1v-1H0V5h1V4h1z"/><path fill="#fff" d="M6 5v6l5-3z"/></svg>
@@ -92,7 +106,7 @@
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
     </div>
-  </section>
+  </details>
   <footer class="site-end">
     <span>✦ XILLICIS ✦</span>
     <small class="credit">This webpage was created with the help of AI (ChatGPT Astra 6.3)</small>

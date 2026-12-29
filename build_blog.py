@@ -35,6 +35,8 @@ for f in sorted((root / 'posts').glob('*.md'), reverse=True):
 if not posts:
     sys.exit('No posts found.')
 
+author_note = '<p class="author-note">I write every post on this blog myself, without using AI. <span>— Xillicis</span></p>'
+
 def page(title, content, prefix=''):
     return f'''<!doctype html>
 <html lang="en"><head>
@@ -43,6 +45,11 @@ def page(title, content, prefix=''):
 <link rel="stylesheet" href="{prefix}style.css">
 <link rel="stylesheet" href="{prefix}blog/reading.css">
 <link rel="icon" href="{prefix}art/blog.svg">
+<style>
+.author-note {{font:0.93rem/1.55 system-ui,sans-serif;color:#d1cbe7;margin:1rem 6%}}
+.author-note span {{white-space:nowrap;color:#ffdc99}}
+article .author-note {{margin:1.5rem 0 0;padding-top:1rem;border-top:1px solid #494370}}
+</style>
 </head><body><main id="top">
 <header><a href="{prefix}index.html"><img src="{prefix}art/logo.svg" alt="Xillicis’ Corner"></a></header>
 {content}
@@ -50,7 +57,7 @@ def page(title, content, prefix=''):
 </main></body></html>
 '''
 
-index = '<h1 class="label">Xillicis’ Blog</h1><div class="archive">'
+index = '<h1 class="label">Xillicis’ Blog</h1>' + author_note + '<div class="archive">'
 for year, group in groupby(posts, key=lambda p:p[0]):
     index += f'<h2>{year}</h2>'
     for _, name, title, stamp, _, _ in group:
@@ -65,6 +72,7 @@ for i, (_, name, title, stamp, content, original) in enumerate(posts):
 <a href="../blog.html">◀ All posts</a>
 <h1>{title}</h1>{stamp}
 <div class="prose">{content}</div>
+{author_note}
 {original}</article>
 <nav aria-label="More posts">{''.join(links)}</nav>'''
     (blog / name).write_text(page(title, html, '../'), encoding='utf8')
