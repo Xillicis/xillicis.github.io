@@ -1,0 +1,21 @@
+window.comicPages = [
+  "comic/strip-001.jpg",
+  "comic/strip-002.jpg",
+  "comic/strip-003.jpg",
+  "comic/strip-004.jpg",
+  "comic/strip-005.jpg",
+  "comic/strip-006.jpg",
+  "comic/strip-007.jpg",
+  "comic/strip-008.jpg",
+  "comic/strip-009.jpg",
+  "comic/strip-010.jpg",
+  "comic/strip-011.jpg",
+  "comic/strip-012.jpg",
+  "comic/strip-013.jpg",
+  "comic/strip-014.jpg",
+  "comic/strip-015.jpg",
+  "comic/strip-016.png",
+  "comic/strip-017.jpg",
+  "comic/strip-018.png",
+  "comic/strip-019.png"
+];

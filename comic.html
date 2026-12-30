@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green’s Test | Xillicis’ Corner</title>
+<link rel="stylesheet" href="style.css">
+<style>
+h1{color:#92f2bd;font-size:clamp(27px,5vw,38px);margin:0;text-shadow:3px 3px #29483f}
+.label{margin:18px 0 0;font-size:12px}
+.by{color:#cbc3ef;margin:0 0 18px}
+#book{margin:0 3%;scroll-margin:8px}
+.controls,.tools{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:12px auto}
+button,select,.link{font:700 15px monospace;background:#272748;color:#fff2d4;padding:10px 13px;border:2px solid #58547d;min-height:44px;cursor:pointer;box-shadow:0 3px #090920;text-decoration:none}
+button:disabled{opacity:.42;cursor:default}
+button:enabled:hover,select:hover,.link:hover{color:#98ffcb;border-color:#98ffcb}
+:focus-visible{outline:2px solid #ffc87c;outline-offset:2px}
+.next,.link{background:#214339;color:#99ffce;border-color:#50a880}
+#stage{overflow-anchor:none;overflow:auto;background:#101025;border:3px solid #514c7b}
+#strip{display:block;margin:auto;width:100%;height:auto;cursor:zoom-in}
+#stage.large #strip{width:max(160%,var(--actual));cursor:zoom-out}
+#progress{height:4px;background:#383653}
+#bar{background:#82e8b3;height:100%}
+#caption,#help{font-size:14px;color:#c9c1e3}
+#sample{margin:18px auto;padding:0 5%}
+#sample img{display:block;width:min(100%,400px);height:auto;margin:18px auto;box-shadow:0 0 0 4px #4e497a}
+#sample p{max-width:46ch;margin:16px auto}
+.link{display:inline-block}
+footer{flex-wrap:wrap;padding:10px}
+@media(max-width:500px){button,select,.link{font-size:14px;padding:8px}.controls{gap:5px}#book{margin:0 1%}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><img src="art/logo.svg" alt="Xillicis’ Corner"></a></header>
+<div class="label">A Nuzlocke comic</div>
+<h1>Green’s Test</h1><p class="by">by Xillicis</p>
+<div id="sample">
+<img src="comic/preview.png" alt="Green and his team, including a flying Butterfree and a Charmander, in a panel from Green’s Test.">
+<p>A panel from Green’s Test. Read the comic in the original gallery.</p>
+<a class="link" href="https://www.deviantart.com/xillicis/gallery/35284308/green%27s-test">Read on DeviantArt ↗</a>
+</div>
+<div id="book" hidden>
+<div class="controls">
+<button data-step="-1">◀ Prev</button>
+<select id="picker" aria-label="Go to strip"></select>
+<button data-step="1" class="next">Next ▶</button>
+</div>
+<div id="progress"><div id="bar"></div></div>
+<div id="stage"><img id="strip" alt=""></div>
+<p id="error" hidden>Couldn’t load this strip. Try the original gallery below.</p>
+<div class="controls">
+<button data-step="-1">◀ Prev</button>
+<span id="caption" aria-live="polite"></span>
+<button data-step="1" class="next">Next ▶</button>
+</div>
+<div class="tools"><button id="zoom">Zoom in</button><a class="link" id="full" target="_blank" rel="noopener">Full size ↗</a><button id="copy">Copy link</button></div>
+<p id="help">Use ← and → to turn pages. Tap the artwork to zoom.</p>
+<a href="https://www.deviantart.com/xillicis/gallery/35284308/green%27s-test">Original gallery ↗</a>
+</div>
+<footer><a href="index.html">◀ Main menu</a> ✦ <a href="blog/2026-09-06-how-nuzlocke-lost-its-soul.html">My Nuzlocke essay</a></footer>
+</main>
+<script src="comic/pages.js"></script>
+<script>
+const pages=window.comicPages||[], get=id=>document.getElementById(id);
+if(pages.length){
+ const book=get('book'),picker=get('picker'),stage=get('stage'),strip=get('strip');
+ get('sample').hidden=true;book.hidden=false;
+ pages.forEach((p,i)=>picker.add(new Option('Strip '+(i+1),i+1)));
+ let n;
+ function zoom(on){
+  stage.classList.toggle('large',on);get('zoom').textContent=on?'Fit width':'Zoom in';
+  stage.scrollLeft=0;
+ }
+ function show(scroll){
+  n=Math.min(pages.length,Math.max(1,Number(location.hash.match(/^#(?:strip-)?(\d+)$/)?.[1])||1));
+  picker.value=n;zoom(false);get('error').hidden=true;get('copy').textContent='Copy link';
+  strip.alt='Green’s Test, strip '+n+' of '+pages.length;
+  strip.src=get('full').href=pages[n-1];
+  get('caption').textContent=n+' / '+pages.length;
+  document.title='Green’s Test · Strip '+n+' | Xillicis';
+  get('bar').style.width=100*n/pages.length+'%';
+  for(const b of document.querySelectorAll('[data-step]')){
+   const target=n+Number(b.dataset.step);b.disabled=target<1||target>pages.length;
+  }
+  if(scroll)book.scrollIntoView();
+ }
+ strip.onload=()=>stage.style.setProperty('--actual',strip.naturalWidth+'px');
+ strip.onerror=()=>get('error').hidden=false;
+ function go(i){if(i>=1&&i<=pages.length)location.hash='strip-'+i}
+ for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>go(n+Number(b.dataset.step));
+ picker.onchange=()=>go(Number(picker.value));
+ strip.onclick=event=>{
+  const before=strip.getBoundingClientRect();
+  const x=(event.clientX-before.left)/before.width,y=(event.clientY-before.top)/before.height;
+  zoom(!stage.classList.contains('large'));
+  const after=strip.getBoundingClientRect();
+  stage.scrollLeft=after.left+x*after.width-event.clientX;
+  window.scrollBy(0,after.top+y*after.height-event.clientY);
+ };
+ get('zoom').onclick=()=>{zoom(!stage.classList.contains('large'));book.scrollIntoView()};
+ get('copy').onclick=async()=>{
+  const url=location.href.split('#')[0]+'#strip-'+n;
+  try{await navigator.clipboard.writeText(url);get('copy').textContent='Copied!'}catch{prompt('Copy this link',url)}
+ };
+ addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target===picker)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(n+(e.key==='ArrowLeft'?-1:1))}
+ });
+ addEventListener('hashchange',()=>show(true));show(false);
+}
+</script>
+</body></html>
