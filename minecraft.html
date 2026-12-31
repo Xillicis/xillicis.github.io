@@ -1,23 +1,103 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minecraft</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="art/shade.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tharia: Hands of the Divine | Xillicis’ Corner</title>
+<link rel="icon" href="art/minecraft.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1515 radial-gradient(#23302b 1px,transparent 1px) 0 0/20px 20px;color:#e3e3cd;font:16px/1.58 Georgia,serif}
+main{max-width:850px;width:95%;margin:3vh auto;background:#11211e;border:2px solid #57634c;box-shadow:0 0 0 4px #0a1210,0 10px 22px #0007}
+a{color:#f5d397;text-underline-offset:4px}
+a:hover,summary:hover strong{color:#fff2bd}
+:focus-visible{outline:3px solid #f2c676;outline-offset:3px}
+nav,footer,.meta,.eyebrow,.full,summary small,dt{font: bold 13px/1.5 "Courier New",monospace}
+nav,footer{padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#b6c9ad}
+nav a,footer a{text-decoration:none}
+.hero{display:block;position:relative;isolation:isolate;text-decoration:none;text-align:center;border-block:1px solid #88744b;cursor:zoom-in}
+.hero img{width:100%;display:block;height:auto}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07171377,transparent 25%),linear-gradient(90deg,#09140d28,transparent 55%);z-index:1}
+.brand{position:absolute;z-index:2;width:48%;left:1%;top:29%;transform:translateY(-50%);text-shadow:0 3px 3px #000,0 0 16px #000}
+h1{font-size:clamp(25px,6.8vw,60px);letter-spacing:.08em;margin:0;line-height:1.16;font-weight:normal;color:#ffe5ab}
+.subtitle{letter-spacing:.17em;font-size:clamp(9px,1.68vw,15px);text-transform:uppercase;color:#fff1c8}
+.ornament{display:flex;align-items:center;gap:10px;margin:5px auto;width:58%;font-size:12px;color:#e4b76d}
+.ornament:before,.ornament:after{content:"";background:#d9b470;height:1px;flex:1}
+.full{position:absolute;bottom:3%;right:3%;z-index:2;color:#fff0cf}
+.intro{text-align:center;margin:22px auto 26px;width:90%}
+.meta{display:flex;justify-content:center;align-items:center;gap:12px;color:#bfd0b5;flex-wrap:wrap}
+.meta span{border:1px solid #a57f47;padding:2px 9px;background:#392e1d;color:#ffdb94}
+.intro p{max-width:58ch;margin:14px auto 0;font-size:18px}
+.archive{margin:0 5% 24px;display:grid;gap:12px}
+details{border:1px solid #53674e;background:#192e27;box-shadow:0 3px #091712}
+details[open]{border-color:#b09960}
+summary{padding:14px 18px;display:flex;align-items:center;list-style:none;cursor:pointer;gap:17px}
+summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{background:#233d31}
+summary:after{content:"▶";margin-left:auto;color:#ebc37d;font-size:13px}
+details[open] summary:after{transform:rotate(90deg)}
+summary svg{width:31px;flex:none;color:#e8bf77;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+strong{color:#ffda96;font-size:19px}
+summary small{display:block;color:#b7cbb8;font-weight:normal}
+.body{padding:1px 5% 16px;overflow-wrap:anywhere}
+.body p:last-child{margin-bottom:0}
+dt{color:#f2cd88;margin-top:14px}dd{margin:3px 0}
+figure{margin:16px 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid #88744b}
+figcaption{padding-top:8px;color:#cbd5bc;font-style:italic}
+footer{border-top:1px solid #405442;flex-wrap:wrap}
+@media(max-width:560px){
+ main{margin:10px auto}nav,footer,.full{font-size:11px}
+ .brand{width:54%;left:0;top:28%}.subtitle{letter-spacing:.06em}
+ .ornament{margin:1px auto;font-size:8px}
+ .archive{margin-inline:3%}summary{gap:10px;padding:11px}
+ summary svg{width:24px}strong{font-size:17px}summary small{font-size:12px}
+ .meta{gap:7px;font-size:12px}.intro p{font-size:16px}
+}
+</style>
 </head>
 <body>
-<main>
-  <header><a href="index.html"><img src="art/logo.svg" alt="Xillicis’ Corner"></a></header>
-  <article style="--accent:#91e892">
-    <img src="art/minecraft.svg" alt="">
-    <h1>Minecraft</h1>
-    <!-- Edit your page content here. -->
-    <p>World screenshots coming soon.</p>
-  </article>
-  <a href="index.html">◀ Back to menu</a>
-  <footer>✦ &nbsp; XILLICIS &nbsp; ✦</footer>
+<main id="top">
+<nav><a href="index.html">◀ Xillicis’ Corner</a><span>Minecraft Archive</span></nav>
+<a class="hero" href="art/tharia-moonrise.png" target="_blank" rel="noopener">
+<img src="art/tharia-moonrise.png" width="1672" height="941" alt="A moonlit stone city between two towering cliffs. A river passes beneath the wall and a traveler rests beside the road.">
+<div class="brand"><h1>THARIA</h1><div class="ornament" aria-hidden="true">◆</div><div class="subtitle">Hands of the Divine</div></div>
+<span class="full">View full artwork ↗</span>
+</a>
+<div class="intro">
+<div class="meta"><span>Unfinished</span> Minecraft Java Edition · 2015</div>
+<p>In the adventure Nixxiom and I planned, you would play as Berethor, a fallen king. We never finished his story, but you can still explore the world we built for him.</p>
+</div>
+<div class="archive">
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg>
+<span><strong>The History of Tharia</strong><small>How the world began</small></span></summary>
+<div class="body"><p>Nixxiom and I wanted to build a world with a history of its own. While we worked on the map, Nixxiom wrote about Tharia, the Tharen people and the wider world they lived in.</p>
+<p>On August 2, 2015, we shared an early version on Planet Minecraft. The map already had buildings to explore and secrets to find. The adventure that would tie them together was still ahead of us.</p></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15M4 12l3-2m10 4 3-2"/></svg>
+<span><strong>Explore the World</strong><small>A guide to the 2015 map</small></span></summary>
+<div class="body"><p>Try exploring on foot. Leave the blocks where they are, resist the urge to fly and see where the paths take you. Signs mark some of the unfinished areas and the edges of the world.</p><p>We built Tharia with the <em>John Smith Legacy</em> texture pack. The original project page is linked under Downloads.</p></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V5h3v3h3V3h3v3h2V3h3v5h3V5h3v16H2zm7 0v-4a3 3 0 0 1 6 0v4M6 12v2m12-2v2M12 9v1"/></svg>
+<span><strong>Locations &amp; Landmarks</strong><small>The city between the cliffs</small></span></summary>
+<div class="body"><p>In my original sketch I imagined a city built in a canyon on the scale of the Grand Canyon. Two enormous cliffs squeeze the city into the valley, with a river running straight through it.</p>
+<dl><dt>The cliff dwellings</dt><dd>Look above the trees on the left. Rows of doors and windows follow narrow ledges in the rock, high above the city walls.</dd>
+<dt>The two entrances</dt><dd>Follow the pale road to the gate, then trace the river back to a second arch beneath the wall.</dd>
+<dt>The tower</dt><dd>At the top of the keep, a fire burns on one terrace and trees grow on the others.</dd></dl>
+<a href="art/tharia.webp" target="_blank" rel="noopener">Study the original drawing ↗</a></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="16" cy="9" r="2"/><path d="M2 17l6-7 6 7 3-3 5 5"/></svg>
+<span><strong>Artwork &amp; Screenshots</strong><small>Original concept art and the Minecraft build</small></span></summary>
+<div class="body"><figure><a href="art/tharia.webp" target="_blank" rel="noopener"><img src="art/tharia.webp" loading="lazy" alt="The full canyon city drawing with the traveler in the foreground."></a><figcaption>Tharia concept art by Xillicis</figcaption></figure><figure><a href="art/tharia-moonrise.png" target="_blank" rel="noopener"><img src="art/tharia-moonrise.png" loading="lazy" alt="A cloaked figure looks toward a torchlit city beneath a full moon."></a><figcaption>Moonrise over Tharia · AI illustration based on Xillicis’ original drawing</figcaption></figure>
+<p><a href="https://www.planetminecraft.com/project/tharia-hands-of-the-divine/">See the original Minecraft screenshots on Planet Minecraft ↗</a></p></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q0-3 3-3h13q3 0 3 4h-4M6 2q3 0 3 4v12q0 4-3 4t-3-4h12q0 4 3 4H6m12 0q2 0 2-3V6M12 9h5m-5 4h4"/></svg>
+<span><strong>Lore &amp; History</strong><small>Berethor and the Tharen people</small></span></summary>
+<div class="body"><p>Berethor was the fallen king at the center of our planned adventure. If you’ve seen the name on the original map listing, that’s where it came from.</p><p>Nixxiom wrote the history of the Tharen people. We’re still looking for those original writings. I’d love to share them here in his own words.</p></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l6-6 10 10-6 6-3-3L4 22l-3-3 7-6zM12 5l3-3 7 7-3 3M9 10l5-5"/></svg>
+<span><strong>Development Journal</strong><small>WorldPainter and the unfinished adventure</small></span></summary>
+<div class="body"><dl><dt>August 2015</dt><dd>The world felt too small for the adventure we had in mind. Our plan was to reshape the terrain in WorldPainter, rebuild some of the older structures and move the ones we wanted to keep using schematics.</dd>
+<dt>December 2026</dt><dd>More than eleven years later, I still want to return to Tharia and give people a chance to play through at least part of Berethor’s story.</dd></dl></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>
+<span><strong>Downloads</strong><small>Original exploration map · August 2015</small></span></summary>
+<div class="body"><p>This early release includes unfinished regions. You can explore the world, but the full campaign isn’t playable.</p><a href="https://www.planetminecraft.com/project/tharia-hands-of-the-divine/">Open the map listing on Planet Minecraft ↗</a></div></details>
+</div>
+<footer><a href="index.html">◀ Main menu</a><a href="https://www.youtube.com/@NixxiomYT">Nixxiom ↗</a><a href="#top">Back to top ↑</a></footer>
 </main>
-</body>
-</html>
+</body></html>
