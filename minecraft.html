@@ -56,7 +56,7 @@ footer{border-top:1px solid #405442;flex-wrap:wrap}
 }
 
 .archive{grid-template-columns:minmax(0,1fr)}
-#aniagrathar .viewer{background:#081311;border:1px solid #8f7950;display:grid;place-items:center;overflow:hidden}
+.places .viewer{background:#081311;border:1px solid #8f7950;display:grid;place-items:center;overflow:hidden}
 .viewer img{grid-area:1/1;border:none}
 .viewer.ready{grid-template-columns:minmax(0,1fr);aspect-ratio:691/445}
 .ready .frame{min-width:0;width:100%;overflow:hidden}
@@ -68,7 +68,7 @@ footer{border-top:1px solid #405442;flex-wrap:wrap}
 .tools[hidden]{display:none}
 .places{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:clamp(6px,2vw,16px);background:#0c1c18}
 .places summary{overflow-wrap:anywhere}
-#aniagrathar figcaption{text-align:center}
+.places figcaption{text-align:center}
 @media(max-width:470px){.tools button:last-child{width:100%}}
 </style>
 </head>
@@ -112,6 +112,23 @@ footer{border-top:1px solid #405442;flex-wrap:wrap}
 <p>During the past wars against the Orkin, the Tharen built into the side of the Ash Mountains and constructed the fortress of Ania'Grathar. Upon the wars end, the fortress fell out of service after successfully defending against three Orkin invasions from the north. With none no longer serving under the fortress' keep the fortress soon fell under shadow and became inhabited by those who sought to hide themselves from the world. Rumor has it treasures can still be found within the armories of the fortress, yet the only question one must ask is: Who is willing to enter the forgotten fortress and claim them?</p>
 <dl><dt>Built by</dt><dd>Xillicis and Nixxiom</dd><dt>Texture pack</dt><dd>JohnSmith</dd></dl>
 </div></details>
+<details id="jhule">
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M5 21v-5H1l3-5H2l4-8 4 8H8l3 5H7v5M11 21v-8l5-5 6 5h-1v8m-6 0v-5h2v5M16 8V4h3v6"/></svg>
+<span><strong>City of Jhule</strong><small>A Tharen city beneath the trees</small></span></summary>
+<div class="body">
+<figure aria-label="City of Jhule screenshots">
+<a class="viewer" href="art/jhule.webp" target="_blank" rel="noopener" aria-label="Open the original four screenshots together in a new tab"><span class="frame" style="display:block"><img width="1009" height="2048" src="art/jhule.webp" alt="Four views of the City of Jhule."></span></a>
+<div class="tools" hidden>
+<button aria-label="Previous screenshot">← Prev</button>
+<span class="count" aria-live="polite"></span>
+<button aria-label="Next screenshot">Next →</button>
+<button aria-pressed="false">Brighten</button>
+</div>
+<figcaption><span class="scene"></span><br><a href="art/jhule.webp" target="_blank" rel="noopener">Open the original strip ↗</a></figcaption>
+</figure>
+<p>This city was the spearhead defense against the Urkin invasion hence the fortifications. Many of the walls are crumbling from neglect and prior damage from the war, and are left abandoned for nature to return the stone to the soil.</p>
+<dl><dt>Building Jhule</dt><dd>Jhule was one of the first cities we built in Tharia. It’s an entirely Tharen city. From above, much of it still looks like woodland. The canopy hides many of the houses and other buildings below.</dd></dl>
+</div></details>
 <details id="canyon"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3v18h20V3M2 7h4v7h3V9h2V4h2v5h2v5h3V7h4M9 21v-4h6v4"/></svg><span><strong>The Canyon City</strong><small>The castle and its terraces</small></span></summary>
 <div class="body"><p>In my original sketch I imagined a city built in a canyon on the scale of the Grand Canyon. Two enormous cliffs squeeze the city into the valley, with a river running straight through it.</p>
 <dl><dt>The cliff dwellings</dt><dd>Look above the trees on the left. Rows of doors and windows follow narrow ledges in the rock, high above the city walls.</dd>
@@ -121,17 +138,17 @@ footer{border-top:1px solid #405442;flex-wrap:wrap}
 </div></details>
 <script>
 (()=>{
- const section=document.querySelector('#aniagrathar'), view=section.querySelector('.viewer'),
- frame=view.firstElementChild, img=frame.firstElementChild, tools=section.querySelector('.tools');
+ function gallery(section,cuts,scenes){
+ const view=section.querySelector('.viewer'), frame=view.firstElementChild, img=frame.firstElementChild, tools=section.querySelector('.tools');
  const [prev,next,light]=tools.querySelectorAll('button');
- const cuts=[0,280,719,1162,1607,2048];
- const scenes=['The outer walls in daylight','A dark passage beneath the battlements','Rain through the broken ceiling','The upper walkway at dusk','The fortress grounds at night'];
+ const width=Number(img.getAttribute('width')), height=cuts[cuts.length-1];
+ view.style.aspectRatio=width+'/'+Math.max(...cuts.slice(1).map((v,i)=>v-cuts[i]));
  let index=0;
  function show(n){
    index=(n+scenes.length)%scenes.length;
    const y=cuts[index], h=cuts[index+1]-y;
-   frame.style.aspectRatio='691/'+h;
-   img.style.setProperty('--offset',(-100*y/2048)+'%');
+   frame.style.aspectRatio=width+'/'+h;
+   img.style.setProperty('--offset',(-100*y/height)+'%');
    img.alt=scenes[index];
    section.querySelector('.count').textContent=(index+1)+' / '+scenes.length;
    section.querySelector('.scene').textContent=scenes[index];
@@ -147,6 +164,14 @@ footer{border-top:1px solid #405442;flex-wrap:wrap}
  section.querySelector('figure').addEventListener('keydown',e=>{
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}
  });
+ }
+ gallery(document.querySelector('#aniagrathar'),[0,280,719,1162,1607,2048],['The outer walls in daylight','A dark passage beneath the battlements','Rain through the broken ceiling','The upper walkway at dusk','The fortress grounds at night']);
+ gallery(document.querySelector('#jhule'),[0,493,1021,1556,2048],[
+   'A lantern beside a wooded street in the rain',
+   'Jhule’s rooftops hidden beneath the canopy',
+   'Vines trailing down the stone walls above the water',
+   'The river winding around Jhule’s fortifications'
+ ]);
 })();
 </script>
 <details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"/><circle cx="16" cy="9" r="2"/><path d="M2 17l6-7 6 7 3-3 5 5"/></svg>
